@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<base href="https://tahsinmert.github.io/solven-hallo/">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Solven Hallo — Bekleme listesi</title>
 <meta name="description" content="Sen söyle, Hallo halletsin. Solven Hallo çok yakında. Bekleme listesine katıl.">
@@ -86,7 +87,7 @@ footer{margin-top:22px;font-size:12px;color:var(--soft);font-weight:700}
 <script>
 const URL_='https://buwahsxicgbzpnwyumtl.supabase.co/rest/v1/hallo_waitlist', KEY='sb_publishable_sd4G0C0tqJJrPB0Bx2Ya3A_20XHCgrc';
 const $=id=>document.getElementById(id);
-$('kl').onclick=()=>{$('kvkk').open=true};
+$('kl').onclick=e=>{e.preventDefault();$('kvkk').open=true;$('kvkk').scrollIntoView({behavior:'smooth'})};
 $('f').onsubmit=async e=>{
   e.preventDefault();
   const email=$('email').value.trim().toLowerCase(), name=$('name').value.trim()||null, msg=$('msg'), btn=$('btn');
