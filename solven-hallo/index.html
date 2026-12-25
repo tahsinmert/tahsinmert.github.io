@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Solven Hallo — Bekleme listesi</title>
+<meta name="description" content="Sen söyle, Hallo halletsin. Solven Hallo çok yakında. Bekleme listesine katıl.">
+<meta property="og:title" content="Solven Hallo — Bekleme listesi">
+<meta property="og:description" content="Sen söyle, Hallo halletsin.">
+<meta property="og:image" content="https://tahsinmertmutlu.me/solven-hallo/og.png">
+<meta property="og:url" content="https://tahsinmertmutlu.me/solven-hallo/">
+<meta name="theme-color" content="#FBFAF7">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBFAF7;--ink:#21264B;--soft:#6B6F8A;--peri:#5F6BE0;--line:#E7E5F0;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+main{max-width:460px;margin:0 auto;padding:28px 22px 40px;text-align:center;position:relative}
+.brand{font-weight:900;line-height:.85;display:inline-block;text-align:left}
+.brand small{display:block;font-size:17px;color:var(--soft);font-weight:800}
+.brand b{font-size:42px;letter-spacing:-1px}
+.hero{position:relative;margin:14px auto 4px;width:230px;height:236px}
+.hero::after{content:"";position:absolute;left:45px;right:45px;bottom:2px;height:16px;border-radius:50%;background:rgba(95,107,224,.18);filter:blur(9px)}
+.hero img{width:210px;margin-top:12px;transform-origin:50% 92%;animation:wave 3.2s ease-in-out infinite;position:relative;z-index:1}
+@keyframes wave{0%,55%,100%{transform:rotate(0)}8%{transform:translateY(-10px) rotate(0)}18%,38%{transform:rotate(-11deg)}28%,48%{transform:rotate(11deg)}}
+@media (prefers-reduced-motion:reduce){.hero img{animation:none}}
+h1{font-size:34px;font-weight:900;line-height:1.12;letter-spacing:-.6px;margin-top:10px}
+h1 span{color:var(--peri)}
+.lead{color:var(--soft);font-size:17px;margin:12px auto 22px;max-width:360px;font-weight:700}
+form,.done{background:#fff;border:1px solid var(--line);border-radius:28px;padding:18px;box-shadow:0 18px 44px -24px rgba(60,66,140,.35);text-align:left}
+input[type=text],input[type=email]{width:100%;font:700 16px Nunito,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:15px 16px;margin-bottom:10px;outline:none}
+input:focus{border-color:var(--peri)}
+.ok{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--soft);margin:4px 2px 14px}
+.ok input{width:20px;height:20px;flex:none;accent-color:var(--peri)}
+a{color:var(--peri)}
+button{width:100%;font:900 17px Nunito,system-ui,sans-serif;color:#fff;background:var(--peri);border:0;border-radius:18px;padding:16px;cursor:pointer}
+button:disabled{opacity:.6}
+.msg{font-size:14px;font-weight:700;color:#B3364A;margin-top:10px;text-align:center}
+.msg:empty{display:none}
+.done{text-align:center;padding:28px 20px}
+.done h2{font-size:24px;font-weight:900}
+.done p{color:var(--soft);font-weight:700;margin-top:6px}
+.hp{position:absolute;left:-9999px}
+ol{list-style:none;margin:30px 0 0;text-align:left}
+li{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:10px;font-weight:700}
+li i{font-style:normal;font-weight:900;color:var(--peri);background:#EEEFFD;border-radius:12px;width:34px;height:34px;display:grid;place-items:center;flex:none}
+details{margin-top:24px;text-align:left;font-size:13px;color:var(--soft)}
+summary{cursor:pointer;font-weight:800;text-align:center}
+details p{margin-top:10px}
+footer{margin-top:22px;font-size:12px;color:var(--soft);font-weight:700}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><small>solven</small><b>hallo</b></div>
+  <div class="hero"><img src="mascot.png" width="210" height="205" alt="El sallayan Hallo maskotu"></div>
+  <h1>Sen söyle,<br><span>Hallo halletsin.</span></h1>
+  <p class="lead">Usta aramak, fiyat sormak, randevu ayarlamak… Bir sesli not bırak, gerisini Hallo takip etsin. Çok yakında.</p>
+
+  <form id="f" novalidate>
+    <input type="text" id="name" placeholder="Adın (istersen)" maxlength="60" autocomplete="given-name" aria-label="Adın">
+    <input type="email" id="email" placeholder="E-posta adresin" maxlength="254" autocomplete="email" inputmode="email" aria-label="E-posta adresin" required>
+    <input class="hp" type="text" id="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="ok"><input type="checkbox" id="consent"><span><a href="#kvkk" id="kl">Aydınlatma metnini</a> okudum; Solven Hallo açılışıyla ilgili e-posta almayı kabul ediyorum.</span></label>
+    <button type="submit" id="btn">Bekleme listesine katıl</button>
+    <p class="msg" id="msg" role="alert"></p>
+  </form>
+  <div class="done" id="done" hidden><h2>Hallo! 👋</h2><p>Listedesin. Açıldığında sana e-posta göndereceğiz.</p></div>
+
+  <ol>
+    <li><i>1</i>Sesli not bırakırsın.</li>
+    <li><i>2</i>Hallo arar, fiyat toplar.</li>
+    <li><i>3</i>Para ya da söz gerektiren her adımda sana sorar.</li>
+  </ol>
+
+  <details id="kvkk"><summary>Aydınlatma metni</summary>
+    <p><b>Veri sorumlusu:</b> Solven. <b>Toplanan veriler:</b> e-posta adresin ve yazarsan adın.</p>
+    <p><b>Amaç ve dayanak:</b> Yalnızca Solven Hallo bekleme listesini tutmak ve açılışı sana haber vermek; açık rızan.</p>
+    <p><b>Aktarım:</b> Kayıtlar Supabase altyapısında, Avrupa Birliği'ndeki (Frankfurt) sunucularda saklanır; sayfa GitHub Pages üzerinden sunulur ve yazı tipi Google Fonts'tan yüklenir.</p>
+    <p><b>Süre ve haklar:</b> Kaydın, rızanı geri çekene ya da liste amacını yitirene kadar saklanır. KVKK'nın 11. maddesindeki haklarını kullanmak veya kaydını sildirmek için Solven'e Instagram'dan mesaj gönderebilirsin.</p>
+  </details>
+  <footer>© 2026 Solven</footer>
+</main>
+<script>
+const URL_='https://buwahsxicgbzpnwyumtl.supabase.co/rest/v1/hallo_waitlist', KEY='sb_publishable_sd4G0C0tqJJrPB0Bx2Ya3A_20XHCgrc';
+const $=id=>document.getElementById(id);
+$('kl').onclick=()=>{$('kvkk').open=true};
+$('f').onsubmit=async e=>{
+  e.preventDefault();
+  const email=$('email').value.trim().toLowerCase(), name=$('name').value.trim()||null, msg=$('msg'), btn=$('btn');
+  msg.textContent='';
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)){msg.textContent='Geçerli bir e-posta adresi yaz.';return}
+  if(!$('consent').checked){msg.textContent='Devam etmek için onay kutusunu işaretle.';return}
+  const done=()=>{$('f').hidden=true;$('done').hidden=false};
+  if($('web').value){done();return}
+  btn.disabled=true;btn.textContent='Gönderiliyor…';
+  try{
+    const r=await fetch(URL_,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({name,email,consent:true})});
+    if(r.ok||r.status===409){done();return}
+    throw 0;
+  }catch(_){msg.textContent='Kaydedemedik. Biraz sonra tekrar dene.';btn.disabled=false;btn.textContent='Bekleme listesine katıl'}
+};
+</script>
+</body>
+</html>
