@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Solven Hallo — Sen söyle, Hallo halletsin.</title>
+<meta name="description" content="Usta aramak, fiyat karşılaştırmak, mesaj yazmak, takibi unutmamak: Hallo işi sonuna kadar yürüten asistan. iPhone için çok yakında.">
+<meta property="og:title" content="Solven Hallo — Sen söyle, Hallo halletsin.">
+<meta property="og:description" content="İşi sonuna kadar yürüten kişisel asistan. Bekleme listesine katıl.">
+<meta property="og:image" content="https://tahsinmert.github.io/hallo/og.jpg">
+<meta property="og:url" content="https://tahsinmertmutlu.me/hallo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFAF7">
+<link rel="icon" href="https://tahsinmert.github.io/hallo/icon.png"><link rel="apple-touch-icon" href="https://tahsinmert.github.io/hallo/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBFAF7;--ink:#21264B;--soft:#6B6F8A;--peri:#5F6BE0;--ps:#EEEFFD;--line:#E7E5F0;--g:linear-gradient(115deg,#8CA0FA,#BAA6F8 35%,#E2AAE8 65%,#FFC7AA);--sh:0 22px 50px -28px rgba(60,66,140,.38);color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:700 17px/1.5 Nunito,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+main{overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:var(--peri);text-decoration:none}
+.w{max-width:1120px;margin:0 auto;padding-left:22px;padding-right:22px}
+section{padding:92px 0 0;scroll-margin-top:60px}
+h1,h2,h3{font-weight:900;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(32px,5.2vw,54px)}
+h3{font-size:22px}
+.sub{color:var(--soft);max-width:560px;margin-top:14px;font-size:18px}
+.center{text-align:center}.center .sub{margin-inline:auto}
+em{font-style:normal;color:var(--peri)}
+.card{background:#fff;border:1px solid var(--line);border-radius:30px;box-shadow:var(--sh)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:18px;background:var(--peri);color:#fff;font:900 17px Nunito,system-ui,sans-serif;padding:16px 26px;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.97)}.btn:disabled{opacity:.6}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--peri);outline-offset:3px}
+/* üst bar */
+nav{position:sticky;top:10px;z-index:20;max-width:1120px;margin:10px auto 0;padding:0 12px}
+nav div{display:flex;align-items:center;gap:22px;background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 30px -18px rgba(60,66,140,.45);border-radius:40px;padding:8px 8px 8px 20px}
+nav b{font-size:21px;font-weight:900;margin-right:auto}nav b span{color:var(--soft);font-weight:800}
+nav a{color:var(--ink);font-size:15px}
+nav .btn{padding:10px 18px;font-size:14px;border-radius:30px;color:#fff}
+@media(max-width:720px){nav a:not(.btn){display:none}}
+/* giriş */
+.hero{position:relative;text-align:center;padding-top:30px}
+.blob{pointer-events:none;position:absolute;border-radius:50%;width:520px;height:520px;filter:blur(70px);opacity:.34;z-index:-1;animation:float 14s ease-in-out infinite alternate}
+@keyframes float{to{transform:translate(60px,50px) scale(1.12)}}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:30px;padding:7px 16px;font-size:14px;color:var(--soft)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--peri);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+h1{font-size:clamp(46px,min(9vw,11.5vh),104px);margin-top:18px}
+h1 span{background:linear-gradient(100deg,#5F6BE0,#9B7BEA 55%,#D779C8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:20px;margin-inline:auto}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.stage{position:relative;height:430px;max-width:900px;margin:6px auto 0}
+.stage .m{height:auto;position:absolute;left:50%;top:50%;width:300px;margin:-155px 0 0 -150px;transform-origin:50% 90%;animation:wave 4s ease-in-out infinite;cursor:pointer;z-index:2}
+@keyframes wave{0%,55%,100%{transform:none}8%{transform:translateY(-12px)}18%,38%{transform:rotate(-10deg)}28%,48%{transform:rotate(10deg)}}
+.stage::before,.stage::after{content:"";position:absolute;left:50%;top:50%;border:1.5px solid var(--line);border-radius:50%;width:760px;height:300px;transform:translate(-50%,-50%) rotate(-6deg)}
+.stage::after{width:520px;height:390px;transform:translate(-50%,-50%) rotate(14deg)}
+.task{position:absolute;z-index:3;display:flex;gap:10px;align-items:center;padding:11px 18px;border-radius:40px;background:rgba(255,255,255,.88);border:1px solid #fff;box-shadow:var(--sh);font-size:15px;white-space:nowrap;animation:bob 5s ease-in-out infinite alternate;transition:.4s}
+.task i{width:20px;height:20px;border-radius:50%;background:var(--ps);position:relative;transition:.3s}
+.task.ok{color:var(--soft)}.task.ok i{background:var(--peri)}
+.task.ok i::after{content:"";position:absolute;left:7px;top:4px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+@keyframes bob{to{translate:0 -14px}}
+@media(max-width:720px){.stage{height:430px}.stage .m{width:190px;margin:-100px 0 0 -95px}.task{font-size:13px;padding:8px 12px}.task:nth-of-type(1){top:3%!important}.task:nth-of-type(2){top:8%!important}.task:nth-of-type(3){top:77%!important}.task:nth-of-type(4){top:80%!important}.task:nth-of-type(5){left:6%!important;bottom:-1%!important}.task:nth-of-type(6){right:8%!important;bottom:-1%!important}.stage::before{width:360px}.stage::after{width:300px}}
+@media(max-width:500px){.cta{flex-wrap:nowrap;gap:8px}.cta .btn{padding:14px 18px;font-size:15px;white-space:nowrap}.hero{padding-top:30px}}
+/* deneme */
+.demo{margin-top:36px;padding:22px;max-width:760px;margin-inline:auto;text-align:left}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:30px;padding:10px 16px;font:800 15px Nunito,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.say{margin:16px 0;background:var(--ps);border-radius:22px 22px 6px 22px;padding:14px 18px;width:fit-content;max-width:90%;margin-left:auto;min-height:54px}
+.steps{list-style:none;display:grid;gap:8px;min-height:148px}
+.steps li{display:flex;gap:10px;align-items:center;font-size:15px;animation:in .4s both}
+.steps li::before{content:"✓";width:22px;height:22px;border-radius:50%;background:var(--peri);color:#fff;display:grid;place-items:center;font-size:12px;flex:none}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;min-height:118px}
+.res>div{border:1.5px solid var(--line);border-radius:20px;padding:14px;animation:in .5s both;font-size:13px;color:var(--soft)}
+.res b{display:block;font-size:19px;color:var(--ink)}
+.res .best{border-color:var(--peri);background:#F7F7FF}
+@media(max-width:600px){.res{grid-template-columns:1fr}.res{min-height:300px}}
+.note{font-size:12px;color:var(--soft);margin-top:10px;text-align:center}
+/* nasıl: yapışkan telefon */
+.how{display:grid;grid-template-columns:1fr 340px;gap:60px;margin-top:30px}
+.step{min-height:62vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .35s}
+.step.on{opacity:1}
+.step small{font-weight:900;color:var(--peri);font-size:15px}
+.step h3{font-size:clamp(28px,3.6vw,40px);margin:8px 0 10px}
+.step p{color:var(--soft);max-width:440px}
+.step .phone{display:none}
+.sticky{position:sticky;top:96px;height:fit-content}
+.phone{width:300px;margin:0 auto;border-radius:48px;background:#1c1f38;padding:9px;box-shadow:0 50px 80px -40px rgba(50,55,120,.55)}
+.screen{position:relative;border-radius:40px;overflow:hidden;background:var(--bg);aspect-ratio:390/844}
+.screen::before{content:"";position:absolute;left:50%;top:9px;width:86px;height:24px;margin-left:-43px;border-radius:20px;background:#05060c;z-index:2}
+.screen img{position:absolute;left:0;bottom:0;width:100%;transition:opacity .4s}
+.sticky img{opacity:0}.sticky img.on{opacity:1}
+@media(max-width:860px){.how{grid-template-columns:1fr}.sticky{display:none}.step{min-height:0;opacity:1;padding:36px 0;text-align:center}.step p{margin-inline:auto}.step .phone{display:block;margin-top:24px;width:260px}}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:40px}
+.bento>article{grid-column:span 2;padding:28px;overflow:hidden;position:relative}
+.bento .big{grid-column:span 3}
+.bento p{color:var(--soft);margin-top:8px;font-size:16px}
+.bento .art{height:150px;margin:-4px -4px 18px;border-radius:22px;background:var(--ps);display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:14px;overflow:hidden}
+.tag{background:#fff;border-radius:30px;padding:8px 14px;font-size:14px;box-shadow:0 8px 20px -12px rgba(60,66,140,.5);white-space:nowrap}
+.bars{display:flex;align-items:center;gap:6px;height:80px}
+.bars i{width:8px;border-radius:8px;background:var(--peri);height:20px;animation:eq 1s ease-in-out infinite alternate}
+@keyframes eq{to{height:76px}}
+.widget{background:#fff;border-radius:24px;padding:14px;width:250px;box-shadow:var(--sh);font-size:13px}
+.widget div{display:flex;gap:10px;align-items:center}.widget img{width:46px}
+.widget span{display:flex;gap:8px;margin-top:10px}.widget span u{flex:1;text-align:center;text-decoration:none;background:var(--ps);color:var(--peri);border-radius:20px;padding:6px;font-weight:900}
+@media(max-width:860px){.bento>article,.bento .big{grid-column:span 6}}
+/* söz */
+.pact{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pact>div{padding:30px}
+.pact ul{list-style:none;margin-top:16px;display:grid;gap:12px}
+.pact li{display:flex;gap:12px}
+.pact li::before{content:"✓";color:var(--peri);font-weight:900}
+.pact .no li::before{content:"✕";color:#B3364A}
+@media(max-width:720px){.pact{grid-template-columns:1fr}}
+/* video */
+.film{display:flex;justify-content:center;margin-top:36px}
+.film video{width:min(340px,100%);aspect-ratio:9/16;border-radius:36px;box-shadow:var(--sh);border:1px solid var(--line);background:#fff}
+/* fiyat */
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:30px;padding:4px;margin-top:24px}
+.seg button{border:0;background:none;font:900 15px Nunito,system-ui,sans-serif;color:var(--soft);padding:10px 20px;border-radius:30px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px;text-align:left}
+.plans>div{padding:28px;display:flex;flex-direction:column}
+.plans .hot{border:2px solid var(--peri)}
+.price{font-size:40px;font-weight:900;margin:16px 0 2px;letter-spacing:-.03em}
+.per{font-size:14px;color:var(--soft)}
+.plans ul{list-style:none;margin:18px 0 24px;display:grid;gap:10px;font-size:15px}
+.plans li::before{content:"✓ ";color:var(--peri);font-weight:900}
+.plans .btn{margin-top:auto}
+@media(max-width:860px){.plans{grid-template-columns:1fr;max-width:420px;margin-inline:auto}}
+/* sss */
+.faq{max-width:720px;margin:34px auto 0;display:grid;gap:10px}
+.faq details{padding:18px 22px;border-radius:22px}
+.faq summary{cursor:pointer;font-weight:900;list-style:none;display:flex;justify-content:space-between;gap:14px}
+.faq summary::after{content:"+";color:var(--peri);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--soft);margin-top:10px;font-size:16px}
+/* liste */
+.join{margin-top:100px;border-radius:44px;background:var(--g);padding:56px 22px;text-align:center}
+.join img{width:150px;margin:0 auto 10px}
+.join .sub{color:var(--ink)}
+form,.done{max-width:440px;margin:26px auto 0;padding:18px;text-align:left}
+input[type=text],input[type=email]{width:100%;font:700 16px Nunito,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:15px 16px;margin-bottom:10px}
+input:focus{border-color:var(--peri)}
+.ok{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--soft);margin:4px 2px 14px}
+.ok input{width:20px;height:20px;flex:none;accent-color:var(--peri)}
+form .btn{width:100%}
+.msg{font-size:14px;color:#B3364A;margin-top:10px;text-align:center}.msg:empty{display:none}
+.done{text-align:center;padding:30px 20px}.done img{width:110px;margin:0 auto 8px}
+.hp{position:absolute;left:-9999px}
+footer{padding:44px 22px 110px;text-align:center;font-size:13px;color:var(--soft)}
+footer details{max-width:640px;margin:0 auto 18px;text-align:left}footer summary{text-align:center;cursor:pointer;font-weight:900}footer details p{margin-top:10px}
+.dock{position:fixed;left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:19;display:none;transition:.3s}
+.dock .btn{width:100%;box-shadow:0 16px 36px -14px rgba(95,107,224,.9)}
+.dock.off{opacity:0;pointer-events:none;transform:translateY(30px)}
+@media(max-width:720px){.dock{display:block}section{padding-top:72px}}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+<noscript><style>.rv{opacity:1;transform:none}.sticky img:first-child{opacity:1}</style></noscript>
+</head>
+<body>
+<nav><div><b><span>solven</span> hallo</b><a href="#nasil">Nasıl çalışır</a><a href="#ozellikler">Özellikler</a><a href="#fiyat">Fiyatlar</a><a href="#sss">Sorular</a><a class="btn" href="#liste">Listeye katıl</a></div></nav>
+
+<main>
+<header class="hero w">
+  <div class="blob" style="background:#8CA0FA;left:-180px;top:-60px"></div>
+  <div class="blob" style="background:#E2AAE8;right:-200px;top:120px;animation-delay:-5s"></div>
+  <div class="blob" style="background:#FFC7AA;left:30%;top:520px;animation-delay:-9s"></div>
+  <span class="pill"><i></i>iPhone için çok yakında</span>
+  <h1>Sen söyle,<br><span>Hallo halletsin.</span></h1>
+  <p class="sub">Aklında duran işleri bir cümleyle devret. Hallo araştırır, karşılaştırır, mesajını hazırlar ve sonuna kadar takip eder.</p>
+  <div class="cta"><a class="btn" href="#liste">Bekleme listesine katıl</a><a class="btn ghost" href="#dene">Nasıl çalışır?</a></div>
+  <div class="stage" aria-hidden="true">
+    <img class="m" id="hm" src="https://tahsinmert.github.io/hallo/mascot.webp" width="300" height="300" alt="">
+    <span class="task" style="left:2%;top:14%"><i></i>Evi boyatmak</span>
+    <span class="task" style="right:2%;top:9%;animation-delay:-1s"><i></i>Kombi bakımı</span>
+    <span class="task" style="left:0;top:60%;animation-delay:-2s"><i></i>Damlayan musluk</span>
+    <span class="task" style="right:0;top:55%;animation-delay:-3s"><i></i>Klima temizliği</span>
+    <span class="task" style="left:16%;bottom:1%;animation-delay:-4s"><i></i>Randevu almak</span>
+    <span class="task" style="right:14%;bottom:4%;animation-delay:-2.5s"><i></i>Fiyat sormak</span>
+  </div>
+</header>
+
+<section class="w center" id="dene">
+  <h2>Bir iş seç, <em>izle.</em></h2>
+  <p class="sub">Sen tek cümle kurarsın. Gerisi adım adım ilerler.</p>
+  <div class="card demo">
+    <div class="chips" id="chips"></div>
+    <div class="say" id="say"></div>
+    <ul class="steps" id="steps" aria-live="polite"></ul>
+    <div class="res" id="res"></div>
+  </div>
+  <p class="note">Örnek akış: firma adları ve fiyatlar temsilidir.</p>
+</section>
+
+<section class="w" id="nasil">
+  <div class="center"><h2>Cevap vermekle kalmaz,<br><em>işi yürütür.</em></h2></div>
+  <div class="how">
+    <div id="stepsCol">
+      <div class="step on" data-i="0"><small>1 · Tanışma</small><h3>Form doldurma, konuş.</h3><p>İlk açılışta Hallo seninle sohbet ederek tanışır: adın, semtin, en çok neyle uğraştığın.</p><div class="phone"><div class="screen"><img loading="lazy" src="https://tahsinmert.github.io/hallo/e-tanisma.jpg" alt="Sohbetle tanışma ekranı"></div></div></div>
+      <div class="step" data-i="1"><small>2 · Söyle</small><h3>Tek cümle yeter.</h3><p>“Evi boyatacağım.” Yaz ya da sesle söyle. Eksik bir bilgi varsa Hallo kendisi sorar.</p><div class="phone"><div class="screen"><img loading="lazy" src="https://tahsinmert.github.io/hallo/e-pilot.jpg" alt="Pilot'a iş verme ekranı"></div></div></div>
+      <div class="step" data-i="2"><small>3 · Karşılaştır</small><h3>Araştırılmış seçenekler.</h3><p>Web kaynaklarını tarar, uygun olanları fiyat ve nedenleriyle önüne koyar. Sen yalnızca seçersin.</p><div class="phone"><div class="screen"><img loading="lazy" src="https://tahsinmert.github.io/hallo/e-secim.jpg" alt="Seçenek karşılaştırma ekranı"></div></div></div>
+      <div class="step" data-i="3"><small>4 · Onayla</small><h3>Mesaj hazır, karar senin.</h3><p>Ne yazılacağı önünde durur. WhatsApp ya da SMS ile sen gönderirsin, Hallo takibe alır.</p><div class="phone"><div class="screen"><img loading="lazy" src="https://tahsinmert.github.io/hallo/e-mesaj.jpg" alt="Hazır mesaj ekranı"></div></div></div>
+      <div class="step" data-i="4"><small>5 · Sonuçlandır</small><h3>Gelen teklifi tartar.</h3><p>Cevabı yapıştır: fiyat iyi mi, pazarlık payı var mı söyler, istersen karşı mesajı yazar.</p><div class="phone"><div class="screen"><img loading="lazy" src="https://tahsinmert.github.io/hallo/e-teklif.jpg" alt="Teklif değerlendirme ekranı"></div></div></div>
+    </div>
+    <div class="sticky"><div class="phone"><div class="screen" id="screen">
+      <img class="on" loading="lazy" src="https://tahsinmert.github.io/hallo/e-tanisma.jpg" alt=""><img loading="lazy" src="https://tahsinmert.github.io/hallo/e-pilot.jpg" alt=""><img loading="lazy" src="https://tahsinmert.github.io/hallo/e-secim.jpg" alt=""><img loading="lazy" src="https://tahsinmert.github.io/hallo/e-mesaj.jpg" alt=""><img loading="lazy" src="https://tahsinmert.github.io/hallo/e-teklif.jpg" alt="">
+    </div></div></div>
+  </div>
+</section>
+
+<section class="w" id="ozellikler">
+  <div class="center"><h2>Küçük bir maskot,<br><em>epey iş.</em></h2></div>
+  <div class="bento">
+    <article class="card big rv"><div class="art"><span class="tag">✓ Araştırdım</span><span class="tag">✓ Karşılaştırdım</span><span class="tag">✓ Mesajı hazırladım</span><span class="tag">… Cevap bekliyorum</span></div><h3>Pilot: sonuna kadar takip</h3><p>Her iş adımlarıyla görünür. Sıra sendeyse “Seni bekliyor” listesine düşer.</p></article>
+    <article class="card big rv"><div class="art"><span class="tag">Her ay: aidat hatırlat</span><span class="tag">Her hafta: uçak bileti fiyatı</span><span class="tag">Yılda bir: kombi bakımı</span></div><h3>Loop: tekrar eden işler</h3><p>Bir kere söyle, zamanı gelince kendiliğinden gündeme gelsin.</p></article>
+    <article class="card rv"><div class="art"><div class="bars" aria-hidden="true"><i></i><i style="animation-delay:-.8s"></i><i style="animation-delay:-.3s"></i><i style="animation-delay:-.6s"></i><i style="animation-delay:-.1s"></i><i style="animation-delay:-.5s"></i><i style="animation-delay:-.9s"></i></div></div><h3>Sesle anlat</h3><p>Elin doluyken konuş. İstersen fotoğraf da ekle.</p></article>
+    <article class="card rv"><div class="art"><span class="tag">Ataşehir’de oturuyor</span><span class="tag">Hafta sonu uygun</span><span class="tag">3+1 daire</span></div><h3>Hafıza</h3><p>Aynı şeyleri tekrar anlatmazsın. Neyi hatırladığını görür, istediğini sildirirsin.</p></article>
+    <article class="card rv"><div class="art"><div class="widget"><div><img src="https://tahsinmert.github.io/hallo/wave.webp" alt=""><p style="margin:0;color:var(--ink)">Teklif geldi, onayını bekliyor</p></div><span><u>Yaz</u><u>Söyle</u></span></div></div><h3>Widget</h3><p>Ana ekrandan bak, tek dokunuşla iş ver.</p></article>
+    <article class="card big rv"><div class="art"><span class="tag">Kombi bakımı · geçen yıl ne ödedin?</span><span class="tag">Boyacı · kimdi?</span></div><h3>Ev Defteri ve Ustalarım</h3><p>Kim geldi, ne yaptı, kaça yaptı: sen söyledikçe düzenli bir kayda dönüşür.</p></article>
+    <article class="card big rv"><div class="art" style="background:var(--g)"><img src="https://tahsinmert.github.io/hallo/wow.webp" alt="" style="width:120px"><span class="tag">Bakım zamanı yaklaşıyor</span></div><h3>Zamanında dürtme</h3><p>Unutmak üzere olduğun işi Hallo hatırlatır; bildirimle, sakin sakin.</p></article>
+  </div>
+</section>
+
+<section class="w">
+  <div class="center"><h2>Kontrol <em>sende.</em></h2><p class="sub">Özerk olmak, habersiz davranmak demek değil.</p></div>
+  <div class="pact">
+    <div class="card rv"><h3>Hallo yapar</h3><ul><li>Araştırır ve seçenekleri gerekçesiyle sunar</li><li>Mesajı ve pazarlık cevabını yazar</li><li>Takip zamanını tutar, sana hatırlatır</li><li>Senin hakkında neyi aklında tuttuğunu gösterir</li></ul></div>
+    <div class="card rv no"><h3>Hallo yapmaz</h3><ul><li>Senin adına gizlice mesaj göndermez</li><li>Para ödemez, sözleşme onaylamaz</li><li>Yapay zekâyı sen izin vermeden kullanmaz</li><li>Silmek istediğin kaydı zorla tutmaz</li></ul></div>
+  </div>
+</section>
+
+<section class="w center" id="izle">
+  <h2>21 saniyede <em>Hallo.</em></h2>
+  <div class="film"><video controls playsinline preload="none" poster="https://tahsinmert.github.io/hallo/poster.jpg" src="https://tahsinmert.github.io/hallo/tanitim.mp4" aria-label="Solven Hallo tanıtım videosu"></video></div>
+</section>
+
+<section class="w center" id="fiyat">
+  <h2>Ücretsiz başla.</h2>
+  <p class="sub">Açılış için planlanan fiyatlar, KDV dahil. Şu an ödeme alınmıyor.</p>
+  <div class="seg" role="group" aria-label="Ödeme dönemi"><button id="ay" aria-pressed="true">Aylık</button><button id="yil" aria-pressed="false">Yıllık · 2 ay bizden</button></div>
+  <div class="plans">
+    <div class="card"><h3>Ücretsiz</h3><p class="per">Hallo ile tanış</p><p class="price">0 TL</p><p class="per">her zaman</p><ul><li>Ayda 5 araştırma</li><li>1 Loop, haftalık</li><li>Sınırsız Ev Defteri ve Ustalarım</li></ul><a class="btn ghost" href="#liste">Listeye katıl</a></div>
+    <div class="card hot"><h3>Hallo Plus</h3><p class="per">Evin işleri sende kalmasın</p><p class="price" data-a="149,99 TL" data-y="1.499,99 TL">149,99 TL</p><p class="per per2">ayda</p><ul><li>Ayda 60 araştırma</li><li>3 Loop, her gün çalışabilir</li><li>Sınırsız Ev Defteri ve Ustalarım</li></ul><a class="btn" href="#liste">Listeye katıl</a></div>
+    <div class="card"><h3>Hallo Pro</h3><p class="per">Her şeyi takip ettirenler için</p><p class="price" data-a="349,99 TL" data-y="3.499,99 TL">349,99 TL</p><p class="per per2">ayda</p><ul><li>Ayda 150 araştırma</li><li>5 Loop, her gün çalışabilir</li><li>Sınırsız Ev Defteri ve Ustalarım</li></ul><a class="btn ghost" href="#liste">Listeye katıl</a></div>
+  </div>
+</section>
+
+<section class="w" id="sss">
+  <div class="center"><h2>Merak edilenler</h2></div>
+  <div class="faq">
+    <details class="card"><summary>Ne zaman çıkacak?</summary><p>Henüz kesin bir tarih yok. Bekleme listesindekilere açılışta e-posta gidecek.</p></details>
+    <details class="card"><summary>Hangi telefonlarda çalışacak?</summary><p>İlk olarak iPhone.</p></details>
+    <details class="card"><summary>Hallo ustayı kendisi arıyor mu?</summary><p>Hayır. Seçenekleri bulur ve mesajını hazırlar; aramayı ya da göndermeyi tek dokunuşla sen yaparsın.</p></details>
+    <details class="card"><summary>Bulduğu bilgiler her zaman doğru mu?</summary><p>Web’den toplanan fiyat ve iletişim bilgileri eski ya da hatalı olabilir. Anlaşmadan önce karşı tarafla teyit et.</p></details>
+    <details class="card"><summary>Sohbet uygulamalarından farkı ne?</summary><p>Sohbet cevapla biter. Hallo’da iş bir görev olur: adımları, bekleyen cevabı ve hatırlatması vardır.</p></details>
+    <details class="card"><summary>Verilerim ne olacak?</summary><p>Hafızandaki bilgileri uygulamadan görüp silebilirsin. Bu sitedeki liste için ne topladığımız, aşağıdaki aydınlatma metninde.</p></details>
+  </div>
+</section>
+
+<section class="w" style="padding-top:0" id="liste">
+  <div class="join">
+    <img src="https://tahsinmert.github.io/hallo/love.webp" alt="Kalp tutan Hallo maskotu">
+    <h2>İlk deneyenlerden ol.</h2>
+    <p class="sub">Açıldığında haber verelim.</p>
+    <form class="card" id="f" novalidate>
+      <input type="text" id="name" placeholder="Adın (istersen)" maxlength="60" autocomplete="given-name" aria-label="Adın">
+      <input type="email" id="email" placeholder="E-posta adresin" maxlength="254" autocomplete="email" inputmode="email" aria-label="E-posta adresin" required>
+      <input class="hp" type="text" id="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="ok"><input type="checkbox" id="consent"><span><a href="#kvkk">Aydınlatma metnini</a> okudum; Solven Hallo açılışıyla ilgili e-posta almayı kabul ediyorum.</span></label>
+      <button type="submit" class="btn" id="btn">Bekleme listesine katıl</button>
+      <p class="msg" id="msg" role="alert"></p>
+    </form>
+    <div class="card done" id="done" hidden><img src="https://tahsinmert.github.io/hallo/done.webp" alt=""><h3>Listedesin!</h3><p>Açıldığında sana e-posta göndereceğiz.</p></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <details id="kvkk"><summary>Aydınlatma metni</summary>
+    <p><b>Veri sorumlusu:</b> Solven. <b>Toplanan veriler:</b> e-posta adresin ve yazarsan adın.</p>
+    <p><b>Amaç ve dayanak:</b> Yalnızca Solven Hallo bekleme listesini tutmak ve açılışı sana haber vermek; açık rızan.</p>
+    <p><b>Aktarım:</b> Kayıtlar Supabase altyapısında, Avrupa Birliği'ndeki (Frankfurt) sunucularda saklanır; sayfa GitHub Pages üzerinden sunulur ve yazı tipi Google Fonts'tan yüklenir.</p>
+    <p><b>Süre ve haklar:</b> Kaydın, rızanı geri çekene ya da liste amacını yitirene kadar saklanır. KVKK'nın 11. maddesindeki haklarını kullanmak veya kaydını sildirmek için Solven'e Instagram'dan mesaj gönderebilirsin.</p>
+  </details>
+  © 2026 Solven
+</footer>
+<div class="dock off" id="dock"><a class="btn" href="#liste">Bekleme listesine katıl</a></div>
+
+<script>
+const $=id=>document.getElementById(id), $$=s=>[...document.querySelectorAll(s)];
+/* açılır bağlantı */
+$$('a[href="#kvkk"]').forEach(a=>a.onclick=()=>{$('kvkk').open=true});
+/* maskot işleri tek tek halleder */
+const tasks=$$('.task');let ti=0;
+setInterval(()=>{if(ti===tasks.length){tasks.forEach(t=>t.classList.remove('ok'));ti=0}else tasks[ti++].classList.add('ok')},1100);
+$('hm').onclick=()=>{const i=$('hm');i.src=i.src.replace(/(mascot|wave)\.webp/,m=>m.startsWith('wave')?'mascot.webp':'wave.webp')};
+/* deneme */
+const D=[
+ ['Evi boyatmak','Evi boyatacağım, uygun bir usta bul.',['3+1 ve Ataşehir: hafızamdan biliyorum','Kaynakları tarıyorum','Fiyatları karşılaştırıyorum','3 seçenek hazır'],[['Usta A','25.000 TL','Malzeme dahil, 1 günde'],['Usta B','28.500 TL','Hafta sonu çalışıyor'],['Usta C','18.000 TL','Yalnızca işçilik']]],
+ ['Kombi bakımı','Kombinin bakım zamanı geldi.',['Geçen yılki kaydı buldum','Yakındaki servislere bakıyorum','Ücretleri karşılaştırıyorum','Randevu mesajı hazır'],[['Servis A','1.200 TL','Yetkili servis'],['Servis B','950 TL','Yarın boş'],['Geçen yılki','1.000 TL','Daha önce geldi']]],
+ ['Klima temizliği','İki klimayı yazdan önce temizletelim.',['2 klima: not aldım','Temizlik firmalarını tarıyorum','Toplu fiyatı hesaplıyorum','3 seçenek hazır'],[['Firma A','1.600 TL','İki ünite birlikte'],['Firma B','1.900 TL','Gaz kontrolü dahil'],['Firma C','1.450 TL','Hafta içi']]]];
+let run=0;const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function play(n){
+  const id=++run,[,say,steps,res]=D[n];
+  $$('#chips button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+  $('steps').innerHTML='';$('res').innerHTML='';$('say').textContent='';
+  for(let i=1;i<=say.length;i++){if(id!==run)return;$('say').textContent=say.slice(0,i);await wait(24)}
+  for(const s of steps){await wait(520);if(id!==run)return;$('steps').insertAdjacentHTML('beforeend',`<li>${s}</li>`)}
+  res.forEach((r,i)=>$('res').insertAdjacentHTML('beforeend',`<div class="${i?'':'best'}" style="animation-delay:${i*.14}s">${r[0]}<b>${r[1]}</b>${r[2]}</div>`));
+}
+D.forEach((d,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=d[0];b.onclick=()=>play(i);$('chips').append(b)});
+/* görününce */
+const see=(el,fn,o)=>new IntersectionObserver((es,ob)=>es.forEach(e=>e.isIntersecting&&fn(e.target,ob)),o).observe(el);
+see($('chips'),(t,ob)=>{ob.disconnect();play(0)},{threshold:.5});
+$$('.rv').forEach(el=>see(el,(t,ob)=>{t.classList.add('in');ob.disconnect()},{threshold:.15}));
+const shots=$$('#screen img'),cards=$$('.step');
+cards.forEach(c=>see(c,()=>{cards.forEach(x=>x.classList.toggle('on',x===c));shots.forEach((s,i)=>s.classList.toggle('on',i===+c.dataset.i))},{rootMargin:'-48% 0px -48% 0px'}));
+/* alttaki düğme: girişten sonra, forma gelince gizli */
+const vis={};const dock=()=>$('dock').classList.toggle('off',!!(vis.h||vis.l));
+[['h',document.querySelector('.hero .cta')],['l',$('liste')]].forEach(([k,el])=>new IntersectionObserver(([e])=>{vis[k]=e.isIntersecting;dock()}).observe(el));
+/* fiyat dönemi */
+const period=y=>{$('ay').setAttribute('aria-pressed',!y);$('yil').setAttribute('aria-pressed',y);$$('.price[data-a]').forEach(p=>p.textContent=p.dataset[y?'y':'a']);$$('.per2').forEach(p=>p.textContent=y?'yılda':'ayda')};
+$('ay').onclick=()=>period(false);$('yil').onclick=()=>period(true);
+/* bekleme listesi (mevcut listeyle aynı tablo) */
+const URL_='https://buwahsxicgbzpnwyumtl.supabase.co/rest/v1/hallo_waitlist', KEY='sb_publishable_sd4G0C0tqJJrPB0Bx2Ya3A_20XHCgrc';
+$('f').onsubmit=async e=>{
+  e.preventDefault();
+  const email=$('email').value.trim().toLowerCase(), name=$('name').value.trim()||null, msg=$('msg'), btn=$('btn');
+  msg.textContent='';
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)){msg.textContent='Geçerli bir e-posta adresi yaz.';return}
+  if(!$('consent').checked){msg.textContent='Devam etmek için onay kutusunu işaretle.';return}
+  const done=()=>{$('f').hidden=true;$('done').hidden=false};
+  if($('web').value){done();return}
+  btn.disabled=true;btn.textContent='Gönderiliyor…';
+  try{
+    const r=await fetch(URL_,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({name,email,consent:true})});
+    if(r.ok||r.status===409){done();return}
+    throw 0;
+  }catch(_){msg.textContent='Kaydedemedik. Biraz sonra tekrar dene.';btn.disabled=false;btn.textContent='Bekleme listesine katıl'}
+};
+</script>
+</body>
+</html>
